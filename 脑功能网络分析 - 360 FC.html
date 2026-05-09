@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>脑功能网络分析 - 360 FC</title>
+    <style>
+        :root {
+            --bg-color: #050a18;
+            --panel-bg: rgba(20, 26, 35, 0.8);
+            --accent-color: #00e5ff;
+            --text-primary: #ffffff;
+            --text-secondary: #a0c4ff;
+            --border-color: rgba(0, 191, 255, 0.2);
+            --danger-text: #ff4d4d;
+            --matrix-hot: #ff3d00;
+            --matrix-cold: #004dff;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 顶部导航与标题 */
+        .header-nav {
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .header-nav h1 {
+            font-size: 18px;
+            color: var(--text-secondary);
+            font-weight: normal;
+            margin: 0 0 10px 0;
+        }
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .title-row h2 {
+            font-size: 28px;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .matrix-tag {
+            color: var(--danger-text);
+            border: 1px solid var(--danger-text);
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* 矩阵展示区域 */
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .matrix-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 模拟 360 FC 矩阵图 (使用 CSS 渐变模拟热图感) */
+        .matrix-box {
+            width: 100%;
+            aspect-ratio: 1.4;
+            background: #000;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 模拟矩阵的像素点背景 */
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 61, 0, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 70% 60%, rgba(0, 77, 255, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.2) 0%, transparent 50%),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.02) 3px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,0.02) 3px);
+        }
+
+        .matrix-box::before {
+            content: "360x360 Connectivity Matrix";
+            position: absolute;
+            font-size: 10px;
+            color: rgba(255,255,255,0.2);
+            top: 5px;
+            left: 5px;
+        }
+
+        .date-label {
+            margin-top: 20px;
+            font-size: 16px;
+            color: var(--text-secondary);
+            background: rgba(255,255,255,0.05);
+            padding: 5px 25px;
+            border-radius: 20px;
+            border: 1px solid transparent;
+        }
+
+        /* 底部推荐区域 */
+        .recommendation-section {
+            margin-top: 80px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: var(--panel-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px dotted var(--border-color);
+        }
+
+        .rec-title {
+            font-size: 18px;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .rec-btn {
+            padding: 10px 30px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-rtms {
+            background: #ffe0d6; /* 淡淡的红褐色调，对应草图 */
+            color: #d84315;
+        }
+
+        .btn-tdcs {
+            background: #cfd8dc; /* 灰蓝色调，对应草图 */
+            color: #455a64;
+        }
+
+        .rec-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        /* 辅助返回按钮 */
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="return-nav">
+        <a href="个体数字画像.html" class="back-link back-icon" aria-label="返回上一级" title="返回上一级"><img src="123.svg" alt=""></a>
+    </nav>
+
+    <div class="header-nav">
+        <h1>全周期信息</h1>
+        <div class="title-row">
+            <h2>脑功能网络 360 FC</h2>
+            <div class="matrix-tag">矩阵图</div>
+        </div>
+    </div>
+
+    <main class="matrix-grid">
+        <!-- 周期 1 -->
+        <div class="matrix-item">
+            <div class="matrix-box">
+                <!-- 此处在实际项目中可放置 image_256885.png 相关的分析图 -->
+                <div style="width: 80%; height: 80%; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px;"></div>
+            </div>
+            <div class="date-label">S001</div>
+        </div>
+
+        <!-- 周期 2 -->
+        <div class="matrix-item">
+            <div class="matrix-box" style="filter: hue-rotate(45deg);">
+                <div style="width: 80%; height: 80%; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px;"></div>
+            </div>
+            <div class="date-label">S002</div>
+        </div>
+
+        <!-- 周期 3 -->
+        <div class="matrix-item">
+            <div class="matrix-box" style="filter: hue-rotate(90deg);">
+                <div style="width: 80%; height: 80%; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px;"></div>
+            </div>
+            <div class="date-label">S003</div>
+        </div>
+    </main>
+
+    <footer class="recommendation-section">
+        <div class="rec-title">神经调控类别推荐</div>
+        <div class="btn-group">
+            <button class="rec-btn btn-rtms">rTMS</button>
+            <button class="rec-btn btn-tdcs">tDCS</button>
+        </div>
+        <div style="margin-left: auto; font-size: 13px; color: var(--text-secondary); opacity: 0.7;">
+            *基于 FC 网络关联性自动生成推荐建议
+        </div>
+    </footer>
+
+</body>
+</html>

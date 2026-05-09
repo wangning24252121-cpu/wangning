@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全周期信息（生理）</title>
+    <style>
+        :root {
+            --bg-color: #050a18;
+            --panel-bg: rgba(20, 26, 35, 0.6);
+            --accent-color: #00e5ff;
+            --secondary-color: #7000ff;
+            --text-primary: #ffffff;
+            --text-secondary: #a0c4ff;
+            --border-color: rgba(0, 191, 255, 0.2);
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: "Microsoft YaHei", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 顶部导航与标题 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .title-area h1 {
+            font-size: 28px;
+            margin: 0;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .back-btn {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 16px;
+            border: 1px solid var(--accent-color);
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover { background: rgba(0, 229, 255, 0.1); }
+
+        /* 图表容器 */
+        .chart-section {
+            margin-bottom: 50px;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-title span { color: var(--text-secondary); }
+        .chart-title .red-text { color: #ff4d4d; font-size: 14px; border: 1px solid #ff4d4d; padding: 2px 8px; border-radius: 4px; }
+
+        .chart-box {
+            width: 100%;
+            height: 240px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            position: relative;
+            padding: 20px 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* 模拟折线图 SVG */
+        .svg-chart {
+            width: 100%;
+            height: 100%;
+        }
+
+        .line-hr { stroke: var(--accent-color); stroke-width: 2; fill: none; filter: drop-shadow(0 0 5px var(--accent-color)); }
+        .line-hrv { stroke: var(--secondary-color); stroke-width: 2; fill: none; filter: drop-shadow(0 0 5px var(--secondary-color)); }
+
+        /* X轴坐标文字 */
+        .x-axis-labels {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        /* 底部汇总指标 */
+        .footer-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .metric-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .metric-card .label { color: var(--text-secondary); }
+        .metric-card .value { font-size: 24px; color: var(--accent-color); font-weight: bold; }
+
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="return-nav">
+        <a href="个体数字画像.html" class="back-btn back-icon" aria-label="返回上一级" title="返回上一级"><img src="123.svg" alt=""></a>
+    </nav>
+
+    <div class="header">
+        <div class="title-area">
+            <h1>全周期信息（生理）</h1>
+        </div>
+    </div>
+
+    <!-- 第一部分：心率、心率变异性 -->
+    <div class="chart-section">
+        <div class="chart-title">
+            心率、心率变异性； <span class="red-text">折线图</span>
+        </div>
+        <div class="chart-box">
+            <svg class="svg-chart" preserveAspectRatio="none" viewBox="0 0 1000 100">
+                <!-- 模拟背景网格线 -->
+                <line x1="0" y1="20" x2="1000" y2="20" stroke="rgba(255,255,255,0.05)" />
+                <line x1="0" y1="50" x2="1000" y2="50" stroke="rgba(255,255,255,0.05)" />
+                <line x1="0" y1="80" x2="1000" y2="80" stroke="rgba(255,255,255,0.05)" />
+                
+                <!-- 心率线 -->
+                <path class="line-hr" d="M0,50 L100,45 L200,55 L300,40 L400,60 L500,45 L600,50 L700,35 L800,55 L900,48 L1000,52" />
+                <!-- HRV线 -->
+                <path class="line-hrv" d="M0,70 L100,75 L200,65 L300,80 L400,60 L500,75 L600,70 L700,85 L800,65 L900,72 L1000,68" />
+            </svg>
+            <div class="x-axis-labels">
+                <span>5.1白天</span>
+                <span>5.1晚上</span>
+                <span>5.2白天</span>
+                <span>5.2晚上</span>
+                <span>5.3白天</span>
+                <span>5.3晚上</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 第二部分：心率变异性 HF/LF -->
+    <div class="chart-section">
+        <div class="chart-title">
+            心率变异性 HF/LF；
+        </div>
+        <div class="chart-box">
+            <svg class="svg-chart" preserveAspectRatio="none" viewBox="0 0 1000 100">
+                <path class="line-hr" style="stroke: #ff9f00;" d="M0,80 L150,70 L300,75 L450,40 L600,45 L750,30 L900,35 L1000,20" />
+            </svg>
+            <div class="x-axis-labels">
+                <span>5.1白天</span>
+                <span>5.1晚上</span>
+                <span>5.2白天</span>
+                <span>5.2晚上</span>
+                <span>5.3白天</span>
+                <span>5.3晚上</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 第三部分：运动步数 + 睡眠时长 -->
+    <div class="chart-section">
+        <div class="chart-title">
+            运动步数 + 睡眠时长；
+        </div>
+        <div class="footer-metrics">
+            <div class="metric-card">
+                <span class="label">平均运动步数</span>
+                <span class="value">8,420 <small style="font-size: 12px;">步/日</small></span>
+            </div>
+            <div class="metric-card">
+                <span class="label">平均睡眠时长</span>
+                <span class="value">7.2 <small style="font-size: 12px;">小时/日</small></span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

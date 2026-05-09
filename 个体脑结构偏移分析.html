@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个体脑结构偏移分析</title>
+    <style>
+        :root {
+            --bg-color: #050a18;
+            --panel-bg: rgba(255, 255, 255, 0.05);
+            --accent-color: #00e5ff;
+            --danger-color: #ff4d4d; /* 用于 S001 等标签的红色 */
+            --text-primary: #ffffff;
+            --border-color: rgba(0, 191, 255, 0.2);
+        }
+
+        body {
+            margin: 0;
+            padding: 40px;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 顶部面包屑/导航 */
+        .nav-header {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            color: var(--accent-color);
+            text-decoration: none;
+            border: 1px solid var(--accent-color);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 229, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+        }
+
+        /* 标题组 */
+        .title-group h1 {
+            font-size: 18px;
+            color: #aaa;
+            margin: 0 0 10px 0;
+            font-weight: normal;
+        }
+
+        .title-group h2 {
+            font-size: 32px;
+            margin: 0;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        /* 脑部图像网格布局 */
+        .brain-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .brain-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 模拟脑部图像容器 */
+        .image-viewer {
+            width: 100%;
+            aspect-ratio: 1.5;
+            background: #000;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0, 229, 255, 0.1);
+        }
+
+        /* 模拟扫描辅助线 */
+        .image-viewer::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: rgba(0, 229, 255, 0.1);
+        }
+        .image-viewer::after {
+            content: "";
+            position: absolute;
+            height: 100%;
+            width: 1px;
+            background: rgba(0, 229, 255, 0.1);
+        }
+
+        .brain-placeholder {
+            width: 70%;
+            opacity: 0.6;
+            filter: hue-rotate(180deg) brightness(1.2);
+        }
+
+        /* 底部红色标签 */
+        .label-red {
+            margin-top: 20px;
+            color: var(--danger-color);
+            font-size: 20px;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 2px;
+        }
+
+        /* 辅助说明文字 */
+        .analysis-note {
+            margin-top: 60px;
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            color: #888;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="return-nav">
+        <a href="个体数字画像.html" class="back-btn back-icon" aria-label="返回上一级" title="返回上一级"><img src="123.svg" alt=""></a>
+    </nav>
+
+    <div class="nav-header">
+        <div class="title-group">
+            <h1>全周期信息</h1>
+            <h2>个体脑结构偏移分析</h2>
+        </div>
+    </div>
+
+    <div class="brain-grid">
+        <!-- 视图 S001 -->
+        <div class="brain-item">
+            <div class="image-viewer">
+                <!-- 这里可替换为真实的脑部图像路径 -->
+                <img src="https://via.placeholder.com/400x260/000000/00e5ff?text=Brain+Scan+S001" alt="脑部图像" class="brain-placeholder">
+                <div style="position: absolute; top: 10px; left: 10px; font-size: 10px; color: #555;">SCAN_TYPE: T1_MRI</div>
+            </div>
+            <div class="label-red">S001</div>
+        </div>
+
+        <!-- 视图 S002 -->
+        <div class="brain-item">
+            <div class="image-viewer">
+                <img src="https://via.placeholder.com/400x260/000000/00e5ff?text=Brain+Scan+S002" alt="脑部图像" class="brain-placeholder">
+                <div style="position: absolute; top: 10px; left: 10px; font-size: 10px; color: #555;">SCAN_TYPE: T2_FLAIR</div>
+            </div>
+            <div class="label-red">S002</div>
+        </div>
+
+        <!-- 视图 S003 -->
+        <div class="brain-item">
+            <div class="image-viewer">
+                <img src="https://via.placeholder.com/400x260/000000/00e5ff?text=Brain+Scan+S003" alt="脑部图像" class="brain-placeholder">
+                <div style="position: absolute; top: 10px; left: 10px; font-size: 10px; color: #555;">SCAN_TYPE: DTI_STRUCT</div>
+            </div>
+            <div class="label-red">S003</div>
+        </div>
+    </div>
+
+    <div class="analysis-note">
+        <strong>分析摘要：</strong><br>
+        通过对 S001-S003 序列的形态学比对，发现海马体区域存在微量结构性偏移（约 2.4%）。
+        建议结合“首页”中的脑电（EEG）及近红外（fNIRS）功能影像数据进行多模态融合校验。
+    </div>
+
+</body>
+</html>

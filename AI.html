@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI </title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .ai-page {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .ai-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .ai-title {
+            margin: 0;
+            font-size: 28px;
+            line-height: 1.35;
+        }
+
+        .ai-subtitle {
+            margin: 8px 0 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .ai-layout {
+            display: grid;
+            grid-template-columns: 330px minmax(0, 1fr);
+            gap: 20px;
+            min-height: calc(100vh - 150px);
+        }
+
+        .ai-sidebar,
+        .chat-shell {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .ai-sidebar {
+            padding: 20px;
+        }
+
+        .profile-block {
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            margin-bottom: 18px;
+        }
+
+        .profile-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .profile-meta {
+            color: var(--text-secondary);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .risk-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 6px 12px;
+            color: var(--danger);
+            border: 1px solid rgba(251, 113, 133, 0.5);
+            border-radius: 999px;
+            background: rgba(251, 113, 133, 0.08);
+            font-size: 13px;
+        }
+
+        .side-section {
+            margin-top: 18px;
+        }
+
+        .side-section h2 {
+            margin: 0 0 12px;
+            font-size: 15px;
+            color: var(--accent-color);
+        }
+
+        .signal-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .signal-item {
+            padding: 12px;
+            border: 1px solid rgba(148, 194, 230, 0.16);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .signal-item strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .signal-item span {
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .chat-shell {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            background: rgba(11, 24, 39, 0.56);
+        }
+
+        .chat-toolbar h2 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .model-badge {
+            color: var(--accent-color);
+            border: 1px solid rgba(45, 212, 191, 0.42);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            background: rgba(45, 212, 191, 0.08);
+        }
+
+        .quick-prompts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 14px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .quick-prompts button,
+        .send-btn {
+            border: 1px solid rgba(45, 212, 191, 0.42);
+            color: var(--text-primary);
+            background: rgba(45, 212, 191, 0.08);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .quick-prompts button {
+            min-height: 34px;
+            padding: 0 12px;
+            font-size: 13px;
+        }
+
+        .quick-prompts button:hover,
+        .send-btn:hover {
+            background: rgba(45, 212, 191, 0.16);
+            border-color: var(--accent-color);
+        }
+
+        .chat-messages {
+            flex: 1;
+            min-height: 420px;
+            max-height: calc(100vh - 360px);
+            overflow-y: auto;
+            padding: 22px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .message {
+            max-width: 78%;
+            padding: 14px 16px;
+            border-radius: 8px;
+            line-height: 1.75;
+            font-size: 14px;
+            white-space: pre-line;
+        }
+
+        .message.assistant {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(148, 194, 230, 0.18);
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: rgba(45, 212, 191, 0.14);
+            border: 1px solid rgba(45, 212, 191, 0.34);
+        }
+
+        .chat-input {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 104px;
+            gap: 12px;
+            padding: 16px 20px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            background: rgba(7, 17, 31, 0.42);
+        }
+
+        .chat-input textarea {
+            width: 100%;
+            min-height: 52px;
+            max-height: 120px;
+            resize: vertical;
+            padding: 13px 14px;
+            color: var(--text-primary);
+            background: rgba(7, 17, 31, 0.78);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            line-height: 1.5;
+        }
+
+        .chat-input textarea:focus {
+            border-color: var(--accent-color);
+        }
+
+        .send-btn {
+            min-height: 52px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 920px) {
+            .ai-header,
+            .chat-toolbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .ai-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .message {
+                max-width: 92%;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .chat-input {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="ai-page">
+        <nav class="return-nav">
+            <a href="个体数字画像.html" class="back-btn back-icon" aria-label="返回上一级" title="返回上一级"><img src="123.svg" alt=""></a>
+        </nav>
+
+        <header class="header ai-header">
+            <div>
+                <div class="project-kicker">综合智能心理服务载体 · 干预决策支持</div>
+                <h1 class="ai-title">AI</h1>
+                <p class="ai-subtitle">基于纵向队列、多模态特征和既往干预响应，生成可供临床团队参考的个体化方案。</p>
+            </div>
+        </header>
+
+        <section class="ai-layout">
+            <aside class="ai-sidebar">
+                <div class="profile-block">
+                    <div class="profile-name">张晓明 · #HZ-20260501</div>
+                    <div class="profile-meta">男 / 28 岁<br>入院日期：2026-05-01<br>当前周期：第 3 次随访</div>
+                    <div class="risk-pill">高风险预警 · 需复核</div>
+                </div>
+
+                <div class="side-section">
+                    <h2>推荐依据</h2>
+                    <div class="signal-list">
+                        <div class="signal-item">
+                            <strong>S-A 轴分析</strong>
+                            <span>DLPFC 靶点优先级上升，建议与 TMS 参数联动评估。</span>
+                        </div>
+                        <div class="signal-item">
+                            <strong>360 FC 网络</strong>
+                            <span>前额叶相关连接强度波动，rTMS 可作为首选候选。</span>
+                        </div>
+                        <div class="signal-item">
+                            <strong>生理节律</strong>
+                            <span>HRV 波动偏大，睡眠稳定性需纳入干预目标。</span>
+                        </div>
+                        <div class="signal-item">
+                            <strong>语音特征</strong>
+                            <span>访谈任务语速与能量指标下降，建议加强心理访谈追踪。</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="chat-shell">
+                <div class="chat-toolbar">
+                    <h2>AI 助手</h2>
+                    <div class="model-badge">Local Demo AI</div>
+                </div>
+
+                <div class="quick-prompts">
+                    <button type="button" data-prompt="请生成本周干预计划">生成本周干预计划</button>
+                    <button type="button" data-prompt="解释为什么推荐 TMS">解释推荐依据</button>
+                    <button type="button" data-prompt="分析当前风险变化原因">风险变化分析</button>
+                    <button type="button" data-prompt="生成给家属沟通的要点">家属沟通要点</button>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message assistant">已读取当前个体的多模态画像。初步建议采用“神经调控 + 心理干预 + 睡眠节律管理”的组合方案：
+1. rTMS / 精准 TMS：优先复核 DLPFC 靶点与近期 FC 网络变化。
+2. CBT 认知干预：围绕负性自动思维和压力事件进行结构化访谈。
+3. 睡眠与运动计划：将 HRV 和睡眠时长作为每日反馈指标。
+
+你可以直接问我“生成本周干预计划”或“解释推荐依据”。</div>
+                </div>
+
+                <form class="chat-input" id="chatForm">
+                    <textarea id="chatInput" placeholder="输入你想让 AI 分析的问题，例如：请根据最近三次随访生成 AI 建议"></textarea>
+                    <button class="send-btn" type="submit">发送</button>
+                </form>
+            </section>
+        </section>
+    </main>
+
+    <script>
+        const chatMessages = document.getElementById("chatMessages");
+        const chatForm = document.getElementById("chatForm");
+        const chatInput = document.getElementById("chatInput");
+        const quickButtons = document.querySelectorAll("[data-prompt]");
+
+        function addMessage(role, text) {
+            const message = document.createElement("div");
+            message.className = "message " + role;
+            message.textContent = text;
+            chatMessages.appendChild(message);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function buildReply(text) {
+            const normalized = text.toLowerCase();
+
+            if (text.includes("本周") || text.includes("计划")) {
+                return "本周建议方案：\n1. 周一/周三/周五：复核 DLPFC 靶点后安排精准 TMS，并记录刺激前后情绪评分。\n2. 每日：采集睡眠时长、心率和 HRV，异常波动时标记为复盘事件。\n3. 周二/周四：进行 CBT 访谈，聚焦压力触发因素、回避行为和自我评价。\n4. 周末：汇总语音、HRV 与主观量表，判断下周是否调整干预强度。";
+            }
+
+            if (normalized.includes("tms") || text.includes("依据") || text.includes("为什么")) {
+                return "推荐 TMS 的主要依据包括：\n1. S-A 轴分析中 DLPFC 相关偏移更明显，提示前额叶调控靶点值得优先复核。\n2. 360 FC 页面显示前额叶网络连接存在波动，可与神经调控方案联动。\n3. 生理与语音特征提示近期压力和唤醒水平不稳定，因此更适合采用可量化追踪的组合干预。";
+            }
+
+            if (text.includes("风险")) {
+                return "当前风险升高可能来自三个方面：\n1. HRV 波动和睡眠指标提示自主神经稳定性下降。\n2. 语音访谈特征中能量和语速指标下降，可能反映情绪动力不足。\n3. 脑功能网络与 S-A 轴指标仍存在偏移，说明神经层面的恢复趋势需要继续观察。\n建议在下一次随访中同步复核量表、访谈记录和家属反馈。";
+            }
+
+            if (text.includes("家属") || text.includes("沟通")) {
+                return "家属沟通要点：\n1. 说明干预目标是稳定睡眠、情绪和日常功能，而不是单一指标达标。\n2. 鼓励家属记录睡眠、活动、情绪波动和压力事件。\n3. 避免用责备式语言评价症状变化，优先提供稳定陪伴和规律作息支持。\n4. 如出现明显风险信号，应及时联系临床团队。";
+            }
+
+            return "我会按“多模态证据 - 风险等级 - 干预目标 - 执行计划 - 复核指标”的顺序生成建议。当前更推荐组合方案：精准 TMS 作为神经调控候选，CBT 作为心理干预主线，同时用 HRV、睡眠、语音访谈特征追踪干预响应。";
+        }
+
+        function submitPrompt(text) {
+            const value = text.trim();
+            if (!value) return;
+
+            addMessage("user", value);
+            chatInput.value = "";
+
+            window.setTimeout(() => {
+                addMessage("assistant", buildReply(value));
+            }, 260);
+        }
+
+        chatForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            submitPrompt(chatInput.value);
+        });
+
+        quickButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                submitPrompt(button.dataset.prompt);
+            });
+        });
+    </script>
+</body>
+</html>
